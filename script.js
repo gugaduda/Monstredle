@@ -3,6 +3,7 @@
 // 62 MONSTROS: NATURAIS + CLASSE FOGO
 // COMUNS + RAROS + ÉPICOS
 // SISTEMA DE DIFICULDADE
+// ÁUDIO RESPONSIVO PARA CELULAR
 // ============================================
 
 
@@ -11,14 +12,12 @@
 // ============================================
 
 const naturalMonsters = [
-    // ELEMENTO ÚNICO
     { name: { pt: "Cabeça-dura", en: "Noggin" }, imageName: "Noggin", slug: "noggin", class: "Natural", elements: ["Terra"], sound: "instrumental" },
     { name: { pt: "Mamutinho", en: "Mammott" }, imageName: "Mammott", slug: "mammott", class: "Natural", elements: ["Frio"], sound: "vocal" },
     { name: { pt: "Dedo Enroscado", en: "Toe Jammer" }, imageName: "Toe Jammer", slug: "toe-jammer", class: "Natural", elements: ["Água"], sound: "vocal" },
     { name: { pt: "Planta Pança", en: "Potbelly" }, imageName: "Potbelly", slug: "potbelly", class: "Natural", elements: ["Planta"], sound: "vocal" },
     { name: { pt: "Pintinho Piu", en: "Tweedle" }, imageName: "Tweedle", slug: "tweedle", class: "Natural", elements: ["Ar"], sound: "vocal" },
 
-    // DOIS ELEMENTOS
     { name: { pt: "Baquetador", en: "Drumpler" }, imageName: "Drumpler", slug: "drumpler", class: "Natural", elements: ["Terra", "Frio"], sound: "instrumental" },
     { name: { pt: "Sabugo-Peludo", en: "Furcorn" }, imageName: "Furcorn", slug: "furcorn", class: "Natural", elements: ["Planta", "Frio"], sound: "vocal" },
     { name: { pt: "Dom-Sapo", en: "Fwog" }, imageName: "Fwog", slug: "fwog", class: "Natural", elements: ["Terra", "Água"], sound: "vocal" },
@@ -30,7 +29,6 @@ const naturalMonsters = [
     { name: { pt: "Cibop", en: "Cybop" }, imageName: "Cybop", slug: "cybop", class: "Natural", elements: ["Terra", "Ar"], sound: "vocal" },
     { name: { pt: "Dandidão", en: "Dandidoo" }, imageName: "Dandidoo", slug: "dandidoo", class: "Natural", elements: ["Planta", "Ar"], sound: "vocal" },
 
-    // TRÊS ELEMENTOS
     { name: { pt: "Piu-flau", en: "Reedling" }, imageName: "Reedling", slug: "reedling", class: "Natural", elements: ["Ar", "Planta", "Terra"], sound: "instrumental" },
     { name: { pt: "Esponjo", en: "Spunge" }, imageName: "Spunge", slug: "spunge", class: "Natural", elements: ["Ar", "Planta", "Água"], sound: "vocal" },
     { name: { pt: "Thumpies", en: "Thumpies" }, imageName: "Thumpies", slug: "thumpies", class: "Natural", elements: ["Ar", "Planta", "Frio"], sound: "instrumental" },
@@ -42,14 +40,12 @@ const naturalMonsters = [
     { name: { pt: "Cornocelo", en: "Bowgart" }, imageName: "Bowgart", slug: "bowgart", class: "Natural", elements: ["Planta", "Água", "Frio"], sound: "instrumental" },
     { name: { pt: "T-Rox", en: "T-Rox" }, imageName: "T-Rox", slug: "t-rox", class: "Natural", elements: ["Terra", "Água", "Frio"], sound: "instrumental" },
 
-    // QUATRO ELEMENTOS
     { name: { pt: "Moleque-Ent", en: "Entbrat" }, imageName: "Entbrat", slug: "entbrat", class: "Natural", elements: ["Planta", "Terra", "Frio", "Água"], sound: "vocal" },
     { name: { pt: "Bate-Carapaça", en: "Shellbeat" }, imageName: "Shellbeat", slug: "shellbeat", class: "Natural", elements: ["Ar", "Planta", "Terra", "Água"], sound: "instrumental" },
     { name: { pt: "Banda-de-Rocha", en: "Quarrister" }, imageName: "Quarrister", slug: "quarrister", class: "Natural", elements: ["Ar", "Planta", "Terra", "Frio"], sound: "vocal" },
     { name: { pt: "Di-jay", en: "Deedge" }, imageName: "Deedge", slug: "deedge", class: "Natural", elements: ["Ar", "Planta", "Água", "Frio"], sound: "instrumental" },
     { name: { pt: "Riff", en: "Riff" }, imageName: "Riff", slug: "riff", class: "Natural", elements: ["Ar", "Terra", "Água", "Frio"], sound: "instrumental" },
 
-    // CINCO ELEMENTOS
     { name: { pt: "Mimico", en: "Mimic" }, imageName: "Mimic", slug: "mimic", class: "Natural", elements: ["Planta", "Frio", "Água", "Ar", "Terra"], sound: "vocal" }
 ];
 
@@ -59,17 +55,14 @@ const naturalMonsters = [
 // ============================================
 
 const fireMonsters = [
-    // UM ELEMENTO
     { name: { pt: "Lavareda", en: "Kayna" }, imageName: "Kayna", slug: "kayna", class: "Fogo", elements: ["Fogo"], sound: "vocal" },
 
-    // DOIS ELEMENTOS
     { name: { pt: "Brilha-Coruja", en: "Glowl" }, imageName: "Glowl", slug: "glowl", class: "Fogo", elements: ["Fogo", "Ar"], sound: "vocal" },
     { name: { pt: "Florespinha", en: "Flowah" }, imageName: "Flowah", slug: "flowah", class: "Fogo", elements: ["Fogo", "Planta"], sound: "vocal" },
     { name: { pt: "Estegão", en: "Stogg" }, imageName: "Stogg", slug: "stogg", class: "Fogo", elements: ["Fogo", "Terra"], sound: "instrumental" },
     { name: { pt: "Peixanzol", en: "Phangler" }, imageName: "Phangler", slug: "phangler", class: "Fogo", elements: ["Fogo", "Água"], sound: "vocal" },
     { name: { pt: "Bicanco", en: "Boskus" }, imageName: "Boskus", slug: "boskus", class: "Fogo", elements: ["Fogo", "Frio"], sound: "vocal" },
 
-    // TRÊS ELEMENTOS
     { name: { pt: "Picarespin", en: "Barrb" }, imageName: "Barrb", slug: "barrb", class: "Fogo", elements: ["Fogo", "Ar", "Planta"], sound: "instrumental" },
     { name: { pt: "Trombaivota", en: "Floogull" }, imageName: "Floogull", slug: "floogull", class: "Fogo", elements: ["Fogo", "Ar", "Terra"], sound: "instrumental" },
     { name: { pt: "Palmípato", en: "Whaddle" }, imageName: "Whaddle", slug: "whaddle", class: "Fogo", elements: ["Fogo", "Ar", "Água"], sound: "vocal" },
@@ -81,7 +74,6 @@ const fireMonsters = [
     { name: { pt: "Zigurabu", en: "Ziggurab" }, imageName: "Ziggurab", slug: "ziggurab", class: "Fogo", elements: ["Fogo", "Terra", "Frio"], sound: "instrumental" },
     { name: { pt: "Piscadela", en: "Wynq" }, imageName: "Wynq", slug: "wynq", class: "Fogo", elements: ["Fogo", "Água", "Frio"], sound: "vocal" },
 
-    // QUATRO ELEMENTOS
     { name: { pt: "Triâng", en: "Tring" }, imageName: "Tring", slug: "tring", class: "Fogo", elements: ["Fogo", "Ar", "Planta", "Terra"], sound: "instrumental" },
     { name: { pt: "Bisonoronte", en: "Bisonorus" }, imageName: "Bisonorus", slug: "bisonorus", class: "Fogo", elements: ["Fogo", "Ar", "Planta", "Água"], sound: "vocal" },
     { name: { pt: "Elmogrito", en: "Yelmut" }, imageName: "Yelmut", slug: "yelmut", class: "Fogo", elements: ["Fogo", "Ar", "Planta", "Frio"], sound: "vocal" },
@@ -93,7 +85,6 @@ const fireMonsters = [
     { name: { pt: "Dentessauro", en: "Incisaur" }, imageName: "Incisaur", slug: "incisaur", class: "Fogo", elements: ["Fogo", "Planta", "Água", "Frio"], sound: "vocal" },
     { name: { pt: "Diadama", en: "Tiawa" }, imageName: "Tiawa", slug: "tiawa", class: "Fogo", elements: ["Fogo", "Terra", "Água", "Frio"], sound: "vocal" },
 
-    // CINCO ELEMENTOS
     { name: { pt: "Candelabra", en: "Candelavra" }, imageName: "Candelavra", slug: "candelavra", class: "Fogo", elements: ["Fogo", "Ar", "Planta", "Terra", "Água"], sound: "instrumental" },
     { name: { pt: "Nharles", en: "Gnarls" }, imageName: "Gnarls", slug: "gnarls", class: "Fogo", elements: ["Fogo", "Planta", "Terra", "Água", "Frio"], sound: "vocal" },
     { name: { pt: "Baleiarco", en: "Bowhead" }, imageName: "Bowhead", slug: "bowhead", class: "Fogo", elements: ["Fogo", "Ar", "Planta", "Água", "Frio"], sound: "instrumental" },
@@ -103,18 +94,10 @@ const fireMonsters = [
 
 
 // ============================================
-// BANCO COMPLETO
+// BANCO COMPLETO E VARIANTES
 // ============================================
 
-const baseMonsters = [
-    ...naturalMonsters,
-    ...fireMonsters
-];
-
-
-// ============================================
-// GERAR VARIANTES
-// ============================================
+const baseMonsters = [...naturalMonsters, ...fireMonsters];
 
 function createVariant(monster, rarity) {
     const labels = {
@@ -163,21 +146,21 @@ const monsters = [
 // ============================================
 
 const naturalElements = {
-    "Planta": "Plant",
-    "Frio": "Cold",
-    "Água": "Water",
-    "Ar": "Air",
-    "Terra": "Earth",
-    "Fogo": "Fire"
+    Planta: "Plant",
+    Frio: "Cold",
+    Água: "Water",
+    Ar: "Air",
+    Terra: "Earth",
+    Fogo: "Fire"
 };
 
 const elementTranslations = {
-    "Terra": "Earth",
-    "Frio": "Cold",
-    "Água": "Water",
-    "Planta": "Plant",
-    "Ar": "Air",
-    "Fogo": "Fire"
+    Terra: "Earth",
+    Frio: "Cold",
+    Água: "Water",
+    Planta: "Plant",
+    Ar: "Air",
+    Fogo: "Fire"
 };
 
 const elementImageCache = new Map();
@@ -234,7 +217,9 @@ const translations = {
         difficulty: "🎯 Nível de dificuldade",
         easy: "Fácil",
         medium: "Médio",
-        hard: "Difícil"
+        hard: "Difícil",
+        openAudio: "Abrir controles de áudio",
+        closeAudio: "Fechar controles de áudio"
     },
 
     en: {
@@ -282,7 +267,9 @@ const translations = {
         difficulty: "🎯 Difficulty level",
         easy: "Easy",
         medium: "Medium",
-        hard: "Hard"
+        hard: "Hard",
+        openAudio: "Open audio controls",
+        closeAudio: "Close audio controls"
     }
 };
 
@@ -326,9 +313,7 @@ const WIKI_API = "https://mysingingmonsters.fandom.com/api.php";
 function getAvailableMonsters() {
     const difficulty = difficultySelect.value;
 
-    if (difficulty === "easy") {
-        return commonMonsters;
-    }
+    if (difficulty === "easy") return commonMonsters;
 
     if (difficulty === "medium") {
         return [...commonMonsters, ...rareMonsters];
@@ -413,9 +398,7 @@ const AudioSystem = {
             .then(() => {
                 const running = this.context.state === "running";
 
-                if (running && this.musicEnabled) {
-                    this.startMusic();
-                }
+                if (running && this.musicEnabled) this.startMusic();
 
                 return running;
             })
@@ -474,9 +457,7 @@ const AudioSystem = {
         } else {
             this.stopMusic();
 
-            if (this.context) {
-                this.updateAudioGains();
-            }
+            if (this.context) this.updateAudioGains();
         }
 
         updateSoundControls();
@@ -546,10 +527,7 @@ const AudioSystem = {
 
         source.buffer = buffer;
         gain.gain.setValueAtTime(volume, start);
-        gain.gain.exponentialRampToValueAtTime(
-            0.0001,
-            start + duration
-        );
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
 
         source.connect(gain);
         gain.connect(this.effectsGain);
@@ -683,39 +661,132 @@ const AudioSystem = {
 
 
 // ============================================
-// CONTROLES DE ÁUDIO
+// CONTROLES DE ÁUDIO RESPONSIVOS
 // ============================================
 
 let soundToggleButton = null;
 let musicToggleButton = null;
 let soundVolumeSlider = null;
+let audioPanel = null;
+let audioToggleButton = null;
 
 function createSoundControls() {
     if (document.getElementById("monsterdle-audio-controls")) return;
 
-    const panel = document.createElement("div");
-    panel.id = "monsterdle-audio-controls";
+    // Estilos responsivos adicionados pelo próprio JS.
+    const responsiveStyle = document.createElement("style");
 
-    panel.style.cssText = `
-        position: fixed;
-        top: 15px;
-        left: 15px;
-        z-index: 1000;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 6px;
-        margin: 0;
-        padding: 8px;
-        width: fit-content;
-        max-width: calc(100vw - 30px);
-        border-radius: 13px;
-        border: 1px solid rgba(117,223,169,0.25);
-        background: rgba(15,38,43,0.90);
-        color: #f4f5e9;
-        font-family: 'OpenDyslexic', Arial, sans-serif;
-        box-sizing: border-box;
+    responsiveStyle.id = "monsterdle-audio-responsive-style";
+
+    responsiveStyle.textContent = `
+        #monsterdle-audio-controls {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 7px;
+            margin: 0;
+            padding: 0;
+            width: fit-content;
+            max-width: calc(100vw - 30px);
+            border: none;
+            background: transparent;
+            color: #f4f5e9;
+            font-family: 'OpenDyslexic', Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        #monsterdle-audio-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 44px;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 1px solid rgba(117,223,169,0.55);
+            border-radius: 7px;
+            background: rgba(15,38,43,0.96);
+            color: #a8f2c6;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #monsterdle-audio-toggle:hover {
+            background: #203b42;
+            border-color: #75dfa9;
+        }
+
+        #monsterdle-audio-panel {
+            display: none;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+            padding: 9px;
+            border: 1px solid rgba(117,223,169,0.30);
+            border-radius: 10px;
+            background: rgba(15,38,43,0.97);
+            box-shadow: 0 5px 18px rgba(0,0,0,0.30);
+            box-sizing: border-box;
+        }
+
+        #monsterdle-audio-controls.audio-open #monsterdle-audio-panel {
+            display: flex;
+        }
+
+        #monsterdle-audio-panel button {
+            min-height: 34px;
+            font-size: 10px;
+        }
+
+        #monsterdle-audio-panel label {
+            padding-top: 2px;
+        }
+
+        @media (max-width: 700px) {
+            #monsterdle-audio-controls {
+                top: 8px;
+                left: 8px;
+                right: auto;
+                max-width: calc(100vw - 16px);
+                gap: 6px;
+            }
+
+            #monsterdle-audio-toggle {
+                flex-basis: 42px;
+                width: 42px;
+                height: 42px;
+                border-radius: 7px;
+                font-size: 19px;
+            }
+
+            #monsterdle-audio-panel {
+                width: max-content;
+                max-width: calc(100vw - 16px);
+            }
+        }
     `;
+
+    document.head.appendChild(responsiveStyle);
+
+    const container = document.createElement("div");
+    container.id = "monsterdle-audio-controls";
+
+    audioToggleButton = document.createElement("button");
+    audioToggleButton.id = "monsterdle-audio-toggle";
+    audioToggleButton.type = "button";
+    audioToggleButton.textContent = "🔊";
+    audioToggleButton.setAttribute("aria-expanded", "false");
+    audioToggleButton.setAttribute("aria-label", translate("openAudio"));
+    audioToggleButton.title = translate("openAudio");
+
+    audioPanel = document.createElement("div");
+    audioPanel.id = "monsterdle-audio-panel";
 
     function styleAudioButton(element) {
         element.type = "button";
@@ -772,7 +843,8 @@ function createSoundControls() {
     soundVolumeSlider.value = String(AudioSystem.volume);
 
     soundVolumeSlider.style.cssText = `
-        width: 65px;
+        width: 90px;
+        max-width: 100%;
         padding: 0;
         accent-color: #75dfa9;
         cursor: pointer;
@@ -785,13 +857,55 @@ function createSoundControls() {
 
     volumeLabel.append(volumeText, soundVolumeSlider);
 
-    panel.append(
+    audioPanel.append(
         soundToggleButton,
         musicToggleButton,
         volumeLabel
     );
 
-    document.body.appendChild(panel);
+    audioToggleButton.addEventListener("click", () => {
+        const isOpen = container.classList.toggle("audio-open");
+
+        audioToggleButton.setAttribute("aria-expanded", String(isOpen));
+
+        audioToggleButton.setAttribute(
+            "aria-label",
+            translate(isOpen ? "closeAudio" : "openAudio")
+        );
+
+        audioToggleButton.title = translate(
+            isOpen ? "closeAudio" : "openAudio"
+        );
+
+        audioToggleButton.textContent = isOpen ? "✕" : "🔊";
+    });
+
+    container.append(audioToggleButton, audioPanel);
+    document.body.appendChild(container);
+
+    // Fecha o painel ao tocar fora dele.
+    document.addEventListener("pointerdown", event => {
+        if (!container.contains(event.target)) {
+            container.classList.remove("audio-open");
+
+            audioToggleButton.setAttribute("aria-expanded", "false");
+            audioToggleButton.setAttribute("aria-label", translate("openAudio"));
+            audioToggleButton.title = translate("openAudio");
+            audioToggleButton.textContent = "🔊";
+        }
+    });
+
+    // Fecha o painel com Escape.
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            container.classList.remove("audio-open");
+
+            audioToggleButton.setAttribute("aria-expanded", "false");
+            audioToggleButton.setAttribute("aria-label", translate("openAudio"));
+            audioToggleButton.title = translate("openAudio");
+            audioToggleButton.textContent = "🔊";
+        }
+    });
 
     updateSoundControls();
 }
@@ -818,11 +932,26 @@ function updateSoundControls() {
     }
 
     const volumeText = document.querySelector(
-        "#monsterdle-audio-controls label span"
+        "#monsterdle-audio-panel label span"
     );
 
     if (volumeText) {
         volumeText.textContent = translate("volume");
+    }
+
+    if (audioToggleButton) {
+        const isOpen = audioPanel &&
+            audioPanel.parentElement.classList.contains("audio-open");
+
+        audioToggleButton.setAttribute("aria-expanded", String(Boolean(isOpen)));
+        audioToggleButton.setAttribute(
+            "aria-label",
+            translate(isOpen ? "closeAudio" : "openAudio")
+        );
+        audioToggleButton.title = translate(
+            isOpen ? "closeAudio" : "openAudio"
+        );
+        audioToggleButton.textContent = isOpen ? "✕" : "🔊";
     }
 }
 
@@ -1577,7 +1706,6 @@ function addGuess(monster) {
 
     row.dataset.monsterSlug = monster.slug;
 
-    // MONSTRO
     const nameCell = document.createElement("td");
 
     nameCell.className = "monster-cell";
@@ -1589,13 +1717,11 @@ function addGuess(monster) {
 
     row.appendChild(nameCell);
 
-    // CLASSE
     const classResult =
         monster.class === secretMonster.class ? "correct" : "wrong";
 
     row.appendChild(createCell(monster.class, classResult));
 
-    // ELEMENTOS
     const elementsCell = document.createElement("td");
 
     elementsCell.className = compareElements(
@@ -1613,12 +1739,10 @@ function addGuess(monster) {
 
     row.appendChild(elementsCell);
 
-    // TIPO DE SOM
     row.appendChild(
         createCell(getSoundName(monster), compareSound(monster, secretMonster))
     );
 
-    // RARIDADE
     row.appendChild(
         createCell(getRarityName(monster), compareRarity(monster, secretMonster))
     );
