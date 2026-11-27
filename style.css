@@ -163,6 +163,7 @@ body::after {
 
 /* ========================================
    CONTROLES DE SOM
+   FORMATO ORIGINAL
 ======================================== */
 
 #monsterdle-audio-controls {
@@ -980,34 +981,44 @@ footer span {
 ======================================== */
 
 @media (max-width: 700px) {
+
     .container {
         width: 94%;
         padding: 22px 0;
     }
 
-    .language-switcher {
-        position: fixed;
-        top: 8px;
-        right: 8px;
-        padding: 7px 9px;
-    }
-
+    /* BARRA DE SOM ORIGINAL */
     #monsterdle-audio-controls {
         position: fixed;
         top: 8px;
         left: 8px;
+        right: auto;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+
+        width: fit-content;
         max-width: 48%;
+
         gap: 5px;
         padding: 6px;
     }
 
     #monsterdle-audio-controls button {
+        display: inline-flex;
+        width: 100%;
         min-height: 30px;
         padding: 6px 7px;
         font-size: 9px;
+        white-space: nowrap;
     }
 
     #monsterdle-audio-controls label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         gap: 2px;
         font-size: 8px;
     }
@@ -1015,6 +1026,14 @@ footer span {
     #monsterdle-audio-controls input[type="range"] {
         width: 55px;
         height: 4px;
+    }
+
+    /* IDIOMA ORIGINAL */
+    .language-switcher {
+        position: fixed;
+        top: 8px;
+        right: 8px;
+        padding: 7px 9px;
     }
 
     .header {
@@ -1117,6 +1136,7 @@ footer span {
 ======================================== */
 
 @media (max-width: 380px) {
+
     .game,
     .game-panel {
         padding: 13px 9px;
@@ -1126,19 +1146,32 @@ footer span {
         font-size: 30px;
     }
 
+    /* BARRA DE SOM ORIGINAL */
     #monsterdle-audio-controls {
+        top: 8px;
+        left: 8px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
         gap: 4px;
         padding: 5px;
         max-width: 46%;
     }
 
     #monsterdle-audio-controls button {
+        width: 100%;
         min-height: 27px;
         padding: 5px 4px;
         font-size: 8px;
+        white-space: nowrap;
     }
 
     #monsterdle-audio-controls label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         gap: 2px;
         font-size: 7px;
     }
@@ -1147,6 +1180,7 @@ footer span {
         width: 48px;
     }
 
+    /* IDIOMA */
     .language-switcher {
         padding: 7px;
     }
