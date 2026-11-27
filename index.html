@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172b32">
+    <title>MSM Monsterdle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-decoration decoration-one"></div>
+    <div class="background-decoration decoration-two"></div>
+
+    <main class="container">
+
+        <div class="language-switcher">
+            <span>🌎</span>
+            <select id="language-select" aria-label="Language">
+                <option value="pt">🇧🇷 Português</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+        </div>
+
+        <header class="header">
+
+            <img
+                src="./MSM_Logo.webp"
+                alt="My Singing Monsters"
+                class="game-logo"
+            >
+
+            <h1><span>MONSTREDLE</span></h1>
+
+            <p class="subtitle" data-i18n="subtitle">
+                Será que você conhece todos os monstros?
+            </p>
+
+            <div class="mode-label" data-i18n="mode">
+                🎵 MODO CLÁSSICO
+            </div>
+
+        </header>
+
+        <section class="game">
+
+            <div class="game-info">
+                <h2 data-i18n="question">
+                    Quem é o monstro secreto?
+                </h2>
+
+                <p id="status">
+                    Preparando sua ilha musical...
+                </p>
+            </div>
+
+            <form id="guess-form" autocomplete="off">
+
+                <div class="search-container">
+
+                    <div class="input-wrapper">
+                        <span class="search-icon">⌕</span>
+
+                        <input
+                            type="text"
+                            id="monster-input"
+                            placeholder="Digite o nome de um monstro..."
+                            autocomplete="off"
+                            disabled
+                        >
+                    </div>
+
+                    <div
+                        id="monster-suggestions"
+                        class="monster-suggestions"
+                        role="listbox"
+                        hidden
+                    ></div>
+
+                </div>
+
+                <button id="guess-button" type="submit" disabled>
+                    <span data-i18n="guess">Adivinhar</span>
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="legend">
+                <span>
+                    <i class="legend-box correct"></i>
+                    <span data-i18n="correct">Correto</span>
+                </span>
+
+                <span>
+                    <i class="legend-box partial"></i>
+                    <span data-i18n="partial">Parcial</span>
+                </span>
+
+                <span>
+                    <i class="legend-box wrong"></i>
+                    <span data-i18n="wrong">Errado</span>
+                </span>
+            </div>
+
+            <div class="attempts">
+
+                <div class="section-heading">
+                    <h3 data-i18n="attempts">Suas tentativas</h3>
+                    <span id="attempt-counter">0 tentativas</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-i18n="monster">Monstro</th>
+                                <th data-i18n="class">Classe</th>
+                                <th data-i18n="elements">Elementos</th>
+                                <th data-i18n="sound">Som</th>
+                                <th data-i18n="release">Raridade</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="results"></tbody>
+                    </table>
+                </div>
+
+                <div id="empty-state">
+
+                    <div class="difficulty-selector">
+
+                        <label for="difficulty-select" data-i18n="difficulty">
+                            🎯 Nível de dificuldade
+                        </label>
+
+                        <select id="difficulty-select">
+                            <option value="easy" data-i18n="easy">Fácil</option>
+                            <option value="medium" data-i18n="medium">Médio</option>
+                            <option value="hard" data-i18n="hard">Difícil</option>
+                        </select>
+
+                    </div>
+
+                    <div id="empty-message">
+                        <div class="empty-icon">🎶</div>
+
+                        <p data-i18n="emptyTitle">
+                            Suas tentativas aparecerão aqui.
+                        </p>
+
+                        <span data-i18n="emptySubtitle">
+                            Escolha seu primeiro monstro!
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button id="new-game" class="secondary-button" hidden>
+                <span data-i18n="newGame">↻ Jogar novamente</span>
+            </button>
+
+        </section>
+
+        <footer>
+            <p>MSM MONSTREDLE</p>
+
+            <span data-i18n="footer">
+                Projeto de fã, sem vínculo oficial com a Big Blue Bubble.
+            </span>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
